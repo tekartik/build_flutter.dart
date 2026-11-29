@@ -272,6 +272,11 @@ class FlutterAppFlavorBuilder implements CommonAppBuilder {
   /// Copy the built host (desktop) release to the deploy folder
   /// ([hostDeployPath]), the destination is deleted first.
   ///
+  /// On macOS the app bundle is copied by `ditto`, its links kept: the
+  /// binary of a framework is a link to its version (`Versions/A`), and a
+  /// copy of it is loaded twice (macOS warns "Class ... is implemented in
+  /// both", the bundle signature is invalid).
+  ///
   /// Returns the deploy folder path.
   Future<String> copyBuiltHostToDeploy() async {
     var src = join(path, platformExeDir);
@@ -280,7 +285,12 @@ class FlutterAppFlavorBuilder implements CommonAppBuilder {
       dst = join(path, dst);
     }
     await deleteDir(dst);
-    await copyDirectory(Directory(src), Directory(dst));
+    if (Platform.isMacOS) {
+      await Directory(dirname(dst)).create(recursive: true);
+      await Shell(verbose: false).runExecutableArguments('ditto', [src, dst]);
+    } else {
+      await copyDirectory(Directory(src), Directory(dst));
+    }
     stdout.writeln('copy $src to $dst');
     return dst;
   }

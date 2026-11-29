@@ -109,9 +109,11 @@ folder with versioned names, then upload the bundle to the Play Store.
   `flutter create` for the current host only when the platform folder is
   missing, `buildHostOnly()` builds the release, `buildHost()` builds then
   `copyBuiltHostToDeploy()` (to `hostDeployPath`, `deploy/<platform>` plus the
-  flavor suffix, destination deleted first), `runHostRelease()` launches the
-  built release and `runHost()` runs it in debug. Desktop projects get no
-  `--flavor` (only the `--dart-define` and `--target`).
+  flavor suffix, destination deleted first; on macOS copied by `ditto`, which
+  keeps the framework links: a copy of them loads each plugin twice),
+  `runHostRelease()` launches the built release and `runHost()` runs it in
+  debug. Desktop projects get no `--flavor` (only the `--dart-define` and
+  `--target`).
 * iOS/macOS helpers live on `FlutterAppBuilder` (not the flavor builder):
   `iosBuildConfigOnly()` (`flutter build ios --config-only`), `iosCleanPods()`
   (deletes `Pods/`, `.symlinks/`, `Podfile.lock`), `iosPodInstall({bool?
