@@ -32,8 +32,10 @@ bundled `fbm` command.
   Or use it without touching the app pubspec: activate the `fbm` executable
   from a checkout (`flutter pub global activate -s path .` in
   `packages/build_menu_flutter`, as the package README says), then run
-  `fbm [--flavors dev,prod] [<app path>]` in the app folder (`fbm -h` for the
-  usage; the path defaults to the current directory).
+  `fbm [--flavors dev,prod] [<app path>] [<menu commands>]` in the app folder
+  (`fbm -h` for the usage; the path defaults to the current directory, a
+  number is a menu command unless such a folder exists: `fbm 2 1` runs the
+  items 2 then 1, as `fbm . 2 1` does; a missing path stops with an error).
 * One import gives everything:
   `package:tekartik_build_menu_flutter/app_build_menu.dart`. It re-exports the
   menu primitives (`mainMenuConsole`, `menu`, `item`, `enter`, `write`,

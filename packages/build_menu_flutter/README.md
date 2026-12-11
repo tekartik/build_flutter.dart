@@ -45,7 +45,10 @@ waits for input (`dart run tool/build_menu.dart 2 0 .`: sub menu 2, its item
 Without touching the app: activate the `fbm` command from a checkout of this
 repository (`flutter pub global activate -s path .` in
 `packages/build_menu_flutter`), then run `fbm` in the app folder
-(`fbm --flavors dev,prod [<app path>]`, `fbm -h` for the usage).
+(`fbm --flavors dev,prod [<app path>] [<menu commands>]`, `fbm -h` for the
+usage). The commands run at start: `fbm 2 1` runs the items 2 then 1 of
+the app of the current directory (a number is a command, not a path,
+unless such a folder exists), as `fbm . 2 1` does.
 
 ## What is in the menu
 
