@@ -4,7 +4,7 @@ import 'package:test/test.dart';
 void main() {
   group('build_flutter', () {
     test('flavor', () {
-      expect(envFlavorKey, 'flavor');
+      expect(envFlavorKey, 'tekartikAppBuildFlavor');
     });
   });
 }
